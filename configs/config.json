@@ -3,21 +3,174 @@
     "json_schema": {
       "type": "object",
       "properties": {
-        "document_type": {
-          "type": "string",
-          "description": "An overarching category for the type of document (e.g. invoice, purchase order, etc.)"
+        "vendor": {
+          "type": "object",
+          "description": "Information about the vendor/seller issuing the invoice",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Company name of the vendor"
+            },
+            "address": {
+              "type": ["string", "null"],
+              "description": "Full street address of the vendor"
+            },
+            "city": {
+              "type": ["string", "null"],
+              "description": "City of the vendor"
+            },
+            "state": {
+              "type": ["string", "null"],
+              "description": "State or province of the vendor"
+            },
+            "zip_code": {
+              "type": ["string", "null"],
+              "description": "ZIP or postal code of the vendor"
+            },
+            "phone": {
+              "type": ["string", "null"],
+              "description": "Phone number of the vendor"
+            },
+            "fax": {
+              "type": ["string", "null"],
+              "description": "Fax number of the vendor"
+            }
+          },
+          "required": ["name", "address", "city", "state", "zip_code", "phone", "fax"]
         },
-        "summary": {
+        "invoice_number": {
           "type": "string",
-          "description": "A 2-3 sentence summary describing the content of the document"
+          "description": "The unique invoice identifier or number"
         },
-        "key_points": {
+        "invoice_date": {
+          "type": "string",
+          "description": "Date the invoice was issued (format: YYYY-MM-DD)"
+        },
+        "due_date": {
+          "type": ["string", "null"],
+          "description": "Payment due date if specified (format: YYYY-MM-DD)"
+        },
+        "purchase_order_number": {
+          "type": ["string", "null"],
+          "description": "Customer's purchase order number"
+        },
+        "payment_terms": {
+          "type": ["string", "null"],
+          "description": "Payment terms (e.g., Net 30, Net 60)"
+        },
+        "bill_to": {
+          "type": "object",
+          "description": "Billing address and customer information",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Name of the customer or company being billed"
+            },
+            "address": {
+              "type": ["string", "null"],
+              "description": "Full billing address including street, suite, etc."
+            },
+            "city": {
+              "type": ["string", "null"],
+              "description": "Billing city"
+            },
+            "state": {
+              "type": ["string", "null"],
+              "description": "Billing state or province"
+            },
+            "zip_code": {
+              "type": ["string", "null"],
+              "description": "Billing ZIP or postal code"
+            }
+          },
+          "required": ["name", "address", "city", "state", "zip_code"]
+        },
+        "ship_to": {
+          "type": ["object", "null"],
+          "description": "Shipping address if different from billing",
+          "properties": {
+            "name": {
+              "type": ["string", "null"],
+              "description": "Name of the recipient or location"
+            },
+            "address": {
+              "type": ["string", "null"],
+              "description": "Full shipping address"
+            },
+            "city": {
+              "type": ["string", "null"],
+              "description": "Shipping city"
+            },
+            "state": {
+              "type": ["string", "null"],
+              "description": "Shipping state or province"
+            },
+            "zip_code": {
+              "type": ["string", "null"],
+              "description": "Shipping ZIP or postal code"
+            }
+          },
+          "required": ["name", "address", "city", "state", "zip_code"]
+        },
+        "line_items": {
           "type": "array",
-          "items": { "type": "string" },
-          "description": "A list of key points or insights from the document"
+          "description": "List of products or services on the invoice",
+          "items": {
+            "type": "object",
+            "properties": {
+              "item_code": {
+                "type": ["string", "null"],
+                "description": "SKU, product code, or item number"
+              },
+              "description": {
+                "type": "string",
+                "description": "Description of the product or service"
+              },
+              "quantity": {
+                "type": "number",
+                "description": "Quantity ordered or shipped"
+              },
+              "unit_price": {
+                "type": "number",
+                "description": "Price per unit before discounts"
+              },
+              "discount_percent": {
+                "type": ["number", "null"],
+                "description": "Discount percentage applied to this line item"
+              },
+              "amount": {
+                "type": "number",
+                "description": "Total amount for this line item after discounts"
+              }
+            },
+            "required": ["item_code", "description", "quantity", "unit_price", "discount_percent", "amount"]
+          }
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "Sum of all line items before tax and shipping"
+        },
+        "tax_amount": {
+          "type": ["number", "null"],
+          "description": "Total tax amount"
+        },
+        "shipping_amount": {
+          "type": ["number", "null"],
+          "description": "Shipping or freight charges"
+        },
+        "total_amount": {
+          "type": "number",
+          "description": "Final invoice total including all charges"
+        },
+        "tracking_numbers": {
+          "type": ["array", "null"],
+          "description": "Shipping tracking numbers if available",
+          "items": {
+            "type": "string"
+          }
         }
       },
-      "required": ["document_type", "summary", "key_points"]
+      "required": ["vendor", "invoice_number", "invoice_date", "due_date", "purchase_order_number", "payment_terms", "bill_to", "ship_to", "line_items", "subtotal", "tax_amount", "shipping_amount", "total_amount", "tracking_numbers"]
     },
     "settings": {
       "extraction_mode": "PREMIUM",
